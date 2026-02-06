@@ -126,7 +126,7 @@ export default function CheckInPage() {
           </div>
         </div>
 
-        <Card className="shadow-lg overflow-hidden">
+        <Card className="shadow-lg">
           <CardHeader>
             <CardTitle className="text-2xl">Daily Check-In</CardTitle>
             <p className="text-sm text-slate-600">
@@ -256,11 +256,11 @@ export default function CheckInPage() {
                   ))}
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col sm:flex-row gap-3 w-full">
                   <Button
                     onClick={() => setStep(1)}
                     variant="outline"
-                    className="w-full"
+                    className="flex-1"
                     size="lg"
                   >
                     <ArrowLeft className="mr-2 h-5 w-5" />
@@ -268,7 +268,7 @@ export default function CheckInPage() {
                   </Button>
                   <Button
                     onClick={() => setStep(3)}
-                    className="w-full"
+                    className="flex-1"
                     size="lg"
                   >
                     Continue
@@ -325,11 +325,11 @@ export default function CheckInPage() {
                   />
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-3">
+                <div className="flex flex-col sm:flex-row gap-3 w-full">
                   <Button
                     onClick={() => setStep(2)}
                     variant="outline"
-                    className="w-full"
+                    className="flex-1"
                     size="lg"
                   >
                     <ArrowLeft className="mr-2 h-5 w-5" />
@@ -337,7 +337,7 @@ export default function CheckInPage() {
                   </Button>
                   <Button
                     onClick={handleSubmit}
-                    className="w-full"
+                    className="flex-1"
                     size="lg"
                     disabled={loading}
                   >
