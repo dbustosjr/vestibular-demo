@@ -104,8 +104,8 @@ export default function CheckInPage() {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50 py-8">
-      <div className="container max-w-2xl mx-auto px-4">
+    <div className="min-h-screen bg-slate-50 py-4 md:py-8">
+      <div className="container max-w-2xl mx-auto px-3 sm:px-4">
         {/* Progress indicator */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-2">
@@ -232,13 +232,13 @@ export default function CheckInPage() {
               <div className="space-y-6 animate-in fade-in duration-300">
                 <h3 className="font-semibold text-lg">What triggered your symptoms today?</h3>
 
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {TRIGGERS.map((trigger) => (
                     <div
                       key={trigger.id}
                       className={`
-                        flex items-center space-x-3 p-4 rounded-lg border-2 cursor-pointer
-                        transition-all duration-200 hover:scale-[1.02]
+                        flex items-center space-x-2 sm:space-x-3 p-3 sm:p-4 rounded-lg border-2 cursor-pointer
+                        transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]
                         ${selectedTriggers.includes(trigger.id)
                           ? 'border-blue-500 bg-blue-50 shadow-sm'
                           : 'border-slate-200 hover:border-slate-300'
@@ -250,13 +250,13 @@ export default function CheckInPage() {
                         checked={selectedTriggers.includes(trigger.id)}
                         onCheckedChange={() => toggleTrigger(trigger.id)}
                       />
-                      <span className="text-2xl">{trigger.icon}</span>
-                      <span className="text-sm font-medium flex-1">{trigger.label}</span>
+                      <span className="text-xl sm:text-2xl">{trigger.icon}</span>
+                      <span className="text-xs sm:text-sm font-medium flex-1">{trigger.label}</span>
                     </div>
                   ))}
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <Button
                     onClick={() => setStep(1)}
                     variant="outline"
@@ -283,7 +283,7 @@ export default function CheckInPage() {
               <div className="space-y-6 animate-in fade-in duration-300">
                 <h3 className="font-semibold text-lg">Additional Context (Optional)</h3>
 
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <Label htmlFor="sleep">Sleep Hours</Label>
                     <Input
@@ -325,7 +325,7 @@ export default function CheckInPage() {
                   />
                 </div>
 
-                <div className="flex gap-3">
+                <div className="flex flex-col sm:flex-row gap-3">
                   <Button
                     onClick={() => setStep(2)}
                     variant="outline"
