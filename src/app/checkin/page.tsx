@@ -105,7 +105,7 @@ export default function CheckInPage() {
 
   return (
     <div className="min-h-screen bg-slate-50 py-4 md:py-8">
-      <div className="container max-w-2xl mx-auto px-3 sm:px-4">
+      <div className="container max-w-2xl mx-auto px-4 sm:px-6 md:px-8">
         {/* Progress indicator */}
         <div className="mb-8">
           <div className="flex items-center justify-between mb-2">
@@ -126,7 +126,7 @@ export default function CheckInPage() {
           </div>
         </div>
 
-        <Card className="shadow-lg">
+        <Card className="shadow-lg overflow-hidden">
           <CardHeader>
             <CardTitle className="text-2xl">Daily Check-In</CardTitle>
             <p className="text-sm text-slate-600">
@@ -138,7 +138,7 @@ export default function CheckInPage() {
             </p>
           </CardHeader>
 
-          <CardContent className="space-y-8">
+          <CardContent className="space-y-8 px-4 sm:px-6">
             {/* Step 1: Symptoms */}
             {step === 1 && (
               <div className="space-y-6 animate-in fade-in duration-300">
