@@ -5,9 +5,11 @@ import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
-import { ArrowLeft, TrendingDown, TrendingUp, Calendar, Target } from 'lucide-react'
+import { ArrowLeft, TrendingDown, TrendingUp, Calendar, Target, BarChart3 } from 'lucide-react'
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend } from 'recharts'
 import { format, parseISO, differenceInDays } from 'date-fns'
+import { DashboardSkeleton } from '@/components/loading/DashboardSkeleton'
+import { EmptyState } from '@/components/loading/EmptyState'
 
 interface CheckIn {
   id: number
@@ -37,14 +39,7 @@ export default function DashboardPage() {
   }, [])
 
   if (loading) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
-        <div className="text-center">
-          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-600 mx-auto mb-4"></div>
-          <p className="text-slate-600">Loading your progress...</p>
-        </div>
-      </div>
-    )
+    return <DashboardSkeleton />
   }
 
   // Calculate stats
@@ -152,20 +147,13 @@ export default function DashboardPage() {
         </div>
 
         {checkins.length === 0 ? (
-          <Card className="p-12 text-center">
-            <div className="max-w-md mx-auto">
-              <div className="text-6xl mb-4">📊</div>
-              <h2 className="text-2xl font-semibold mb-2">No Data Yet</h2>
-              <p className="text-slate-600 mb-6">
-                Complete your first check-in to start tracking your symptoms and seeing insights.
-              </p>
-              <Link href="/checkin">
-                <Button size="lg">
-                  Start First Check-In
-                </Button>
-              </Link>
-            </div>
-          </Card>
+          <EmptyState
+            icon={BarChart3}
+            title="No Data Yet"
+            description="Complete your first check-in to start tracking your symptoms and seeing insights."
+            actionLabel="Start First Check-In"
+            actionHref="/checkin"
+          />
         ) : (
           <div className="space-y-6">
             {/* Stats Grid */}
