@@ -95,7 +95,16 @@ ${notes ? `Notes: ${notes}` : ''}`
       throw new Error('No text content in response')
     }
 
-    const parsed = JSON.parse(textContent.text)
+    // Strip markdown code blocks if present (```json ... ```)
+    let jsonText = textContent.text.trim()
+    if (jsonText.startsWith('```')) {
+      // Remove opening ```json or ```
+      jsonText = jsonText.replace(/^```(?:json)?\n?/, '')
+      // Remove closing ```
+      jsonText = jsonText.replace(/\n?```$/, '')
+    }
+
+    const parsed = JSON.parse(jsonText)
 
     // Validate required fields
     if (!parsed.current_state || !parsed.hypothesis || !parsed.experiment || !parsed.safety_note) {
