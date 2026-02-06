@@ -69,16 +69,18 @@ export default function LandingPage() {
             </p>
           </Card>
 
-          <Card className="p-6 text-center hover:shadow-lg transition-shadow">
-            <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
-              <Users className="h-6 w-6 text-purple-600" />
-            </div>
-            <h3 className="text-lg font-semibold mb-2">Clinical Dashboard</h3>
-            <p className="text-slate-600 text-sm">
-              Share your data with clinicians to enable better, data-driven
-              treatment decisions.
-            </p>
-          </Card>
+          <Link href="/clinician">
+            <Card className="p-6 text-center hover:shadow-lg transition-shadow cursor-pointer">
+              <div className="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Users className="h-6 w-6 text-purple-600" />
+              </div>
+              <h3 className="text-lg font-semibold mb-2">Clinical Dashboard</h3>
+              <p className="text-slate-600 text-sm">
+                Share your data with clinicians to enable better, data-driven
+                treatment decisions.
+              </p>
+            </Card>
+          </Link>
         </div>
       </div>
 
