@@ -1,262 +1,87 @@
-# 🧠 Vestibular AI - Demo Prototype
+# Vestibular Demo
 
-> **AI-powered symptom management for people living with vestibular disorders**
+A working prototype of a symptom-tracking app for people with vestibular disorders, built as a one-week demo in February 2026.
 
-[![Next.js](https://img.shields.io/badge/Next.js-14-black)](https://nextjs.org/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-blue)](https://www.typescriptlang.org/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-38bdf8)](https://tailwindcss.com/)
-[![Claude 4.5](https://img.shields.io/badge/Claude-4.5-orange)](https://www.anthropic.com/)
+Vestibular conditions cause dizziness, balance problems and sensitivity to busy visuals. They are hard to manage partly because the pattern is hard to see: what makes a day worse, whether sleep or screen time matters, and how to describe all of it to a clinician. This prototype lets a person do a short daily check-in, see their own trends over time, and get a short, cautious wellness suggestion written by an AI model. A second side of the app shows what a clinician might see across several patients.
 
----
+This is a prototype and not a medical product. It does not diagnose, prescribe or replace professional advice, and it is not intended for clinical use. The clinician side runs on made-up patients, and there are no accounts or real patient data anywhere in it.
 
-## ⚠️ IMPORTANT MEDICAL DISCLAIMER
+## What it does
 
-**This is a research prototype and is NOT intended for clinical use.**
+**Daily check-in (`/checkin`).** A three-step form. The first step rates dizziness, visual sensitivity and anxiety on a 0 to 10 scale. The second picks triggers from a list of twelve, such as headaches, diet, sleep, weather, motion, stress and driving. The third takes optional sleep hours, screen time in minutes and free-text notes.
 
-- Does NOT diagnose medical conditions
-- Does NOT prescribe medications or treatments
-- Does NOT replace professional medical advice
-- Always consult with healthcare providers for medical decisions
+**AI coach (`/coach`).** After a check-in, the app asks Anthropic's Claude Sonnet 4.5 for a short response in four parts: current state, what might be contributing, one small experiment to try, and a safety note. The prompt tells the model not to diagnose, prescribe or give medical advice and to suggest discussing changes with a clinician. Two things happen before and around the model call. A simple rule check skips the model entirely and shows an urgent-care message if all three ratings are 9 or higher, or if the notes mention things like not being able to walk, passing out, severe headache, numbness or chest pain. If the model call fails or returns something unusable, a generic fallback message is shown instead.
 
----
+**Personal dashboard (`/dashboard`).** Built from the check-ins saved in your browser. It shows a line chart of the three ratings over time, whether each one is improving, stable or worsening based on your last three check-ins against the three before, your five most frequent triggers, and a consecutive-day streak.
 
-## 🎯 Overview
+**Clinician view (`/clinician`).** A demo of a patient list with five hardcoded patients, summary counts, and a risk level for each. Each patient page has averages, top triggers, recent notes, a symptom chart and an Export Report button that downloads a plain-text summary. All of this is sample data.
 
-Vestibular AI is a full-stack web application that combines daily symptom tracking with AI-powered insights to help people manage vestibular disorders. Built with real-world experience, every feature addresses actual challenges faced during recovery.
+**About page (`/about`).** The background to the project and the safety approach.
 
-### The Problem
+## How it works
 
-Millions suffer from vestibular disorders causing dizziness, balance issues, and visual sensitivity. Patients struggle to:
-- Identify which triggers worsen symptoms
-- Communicate patterns to clinicians effectively
-- Test what actually helps
-- Stay motivated during long recovery
+It is a Next.js App Router app written in TypeScript. There is no database. Check-ins and the latest coach response are stored in the browser's `localStorage`, so data stays on the device and disappears if the browser data is cleared. The only server code is one route, `POST /api/coach/generate`, which holds the system prompt, applies the red-flag check and calls the Anthropic API. The API key is read on the server and is never sent to the browser.
 
-### Our Solution
+### Tech stack
 
-Daily symptom tracking + AI coaching + clinical integration = Better outcomes
+- Next.js 16 (App Router), React 19, TypeScript
+- Tailwind CSS 4 with shadcn/ui components built on Radix
+- Recharts for charts, date-fns for dates, lucide-react for icons
+- `@anthropic-ai/sdk` with Claude Sonnet 4.5
 
----
+### Project structure
 
-## ✨ Features
-
-### 🏠 Patient Experience
-
-- **Daily Check-Ins**: Beautiful 3-step form with symptom sliders
-- **AI Coach**: Real-time wellness suggestions from Claude Sonnet 4.5
-- **Dashboard**: Trend visualization with Recharts
-- **Pattern Recognition**: Identify your top triggers
-- **Streak Tracking**: Gamification to maintain consistency
-
-### 👨‍⚕️ Clinician View (B2B Demo)
-
-- **Patient List**: Monitor multiple patients
-- **Risk Assessment**: Automatic flagging of worsening symptoms
-- **Trend Analysis**: Visual symptom progression
-- **Export Reports**: Clinical documentation
-- **Engagement Tracking**: Patient adherence metrics
-
-### 🎨 Design & UX
-
-- **Beautiful UI**: shadcn/ui components with smooth animations
-- **Loading States**: Professional skeleton screens
-- **Success Animations**: Delightful micro-interactions
-- **Mobile-First**: Fully responsive design
-- **Accessibility**: WCAG-compliant components
-
----
-
-## 🛠️ Tech Stack
-
-| Category | Technology |
-|----------|-----------|
-| **Framework** | Next.js 14 (App Router) |
-| **Language** | TypeScript |
-| **Styling** | Tailwind CSS |
-| **Components** | shadcn/ui |
-| **Charts** | Recharts |
-| **AI Engine** | Anthropic Claude Sonnet 4.5 |
-| **Storage** | localStorage (demo only) |
-| **Deployment** | Vercel |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Node.js 18+ and npm
-- Anthropic API key ([get one free](https://console.anthropic.com))
-
-### Installation
-
-```bash
-# Clone the repository
-git clone https://github.com/yourusername/vestibular-demo.git
-cd vestibular-demo
-
-# Install dependencies
-npm install
-
-# Set up environment variables
-# Create .env.local and add:
-ANTHROPIC_API_KEY=sk-ant-your-key-here
-NEXT_PUBLIC_APP_URL=http://localhost:3000
+```
+src/
+  app/
+    page.tsx                    Landing page
+    about/                      About page
+    checkin/                    Three-step check-in form
+    coach/                      AI coach response
+    dashboard/                  Personal trends and triggers
+    clinician/                  Demo patient list
+    clinician/patients/[id]/    Demo patient detail and report export
+    api/coach/generate/         Server route that calls the AI model
+  components/
+    ui/                         shadcn/ui components
+    loading/                    Skeleton, empty state and success animation
+  lib/utils.ts                  Class name helper
+DEPLOYMENT.md                   Notes on deploying to Vercel
 ```
 
-### Run Development Server
+## Running it
+
+You need Node.js 20 or newer and an Anthropic API key. The check-in, dashboard and clinician pages work without a key, but the coach will show its fallback message.
+
+```bash
+npm install
+```
+
+Create `.env.local` with:
+
+```
+ANTHROPIC_API_KEY=your-key-here
+```
+
+Then start the dev server and open http://localhost:3000:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+`npm run build` and `npm start` produce and serve a production build. `npm run lint` runs ESLint. The project has no automated tests.
 
----
+### Configuration
 
-## 📖 Usage Guide
+| Variable | Purpose |
+| --- | --- |
+| `ANTHROPIC_API_KEY` | Server-only key used by the coach route |
 
-### For Patients
+## Limitations
 
-1. **Complete a Check-In**
-   - Click "Try Demo Check-In"
-   - Rate your symptoms (0-10 scale)
-   - Select triggers from 12+ options
-   - Add optional context (sleep, screen time, notes)
+- No authentication and no database. Data lives in one browser's `localStorage`.
+- The clinician side uses hardcoded sample patients, and the risk levels are part of that sample data.
+- The red-flag check is a short keyword and threshold rule, not a clinical screening tool.
+- Nothing here has been clinically validated.
 
-2. **Receive AI Coaching**
-   - Get personalized wellness suggestions
-   - Review pattern analysis
-   - Suggested experiments to try
-
-3. **View Your Dashboard**
-   - Track symptom trends over time
-   - See your current streak
-   - Identify top triggers
-   - Visualize progress
-
-### For Clinicians (Demo)
-
-1. **View Patient List** - Navigate to `/clinician`
-2. **Analyze Patient Data** - Click any patient for detailed view
-3. **Export Reports** - Download clinical summary
-
----
-
-## 🏗️ Project Structure
-
-```
-vestibular-demo/
-├── src/
-│   ├── app/
-│   │   ├── page.tsx                 # Landing page
-│   │   ├── about/                   # About page
-│   │   ├── checkin/                 # Check-in form
-│   │   ├── coach/                   # AI coach response
-│   │   ├── dashboard/               # Patient dashboard
-│   │   ├── clinician/               # Clinician view
-│   │   └── api/coach/generate/      # AI API route
-│   ├── components/
-│   │   ├── ui/                      # shadcn/ui components
-│   │   └── loading/                 # Loading states
-│   └── lib/utils.ts                 # Utilities
-└── README.md
-```
-
----
-
-## 💰 Cost Analysis
-
-### Demo Usage (30 days)
-
-- **Next.js/Vercel**: $0 (free tier)
-- **shadcn/ui/Tailwind**: $0 (open source)
-- **Anthropic API**: ~$0.004 per AI generation
-
-**Expected costs:**
-- 1 check-in/day × 30 days = $0.12/month
-- Buffer for testing = $1-5/month total
-
----
-
-## 🚀 Deployment to Vercel
-
-### Quick Deploy
-
-1. **Push to GitHub:**
-   ```bash
-   git remote add origin https://github.com/yourusername/vestibular-demo.git
-   git branch -M main
-   git push -u origin main
-   ```
-
-2. **Deploy on Vercel:**
-   - Go to [vercel.com](https://vercel.com)
-   - Import your repository
-   - Add environment variable: `ANTHROPIC_API_KEY`
-   - Deploy!
-
-3. **Your app will be live at:**
-   `https://your-app-name.vercel.app`
-
----
-
-## ✅ Testing Checklist
-
-### Functionality
-- [ ] Landing page loads correctly
-- [ ] Check-in form (all 3 steps work)
-- [ ] AI coach generates responses
-- [ ] Dashboard shows charts correctly
-- [ ] Clinician view displays patients
-- [ ] Export report downloads
-
-### UI/UX
-- [ ] All animations smooth
-- [ ] Loading states appear
-- [ ] Mobile responsive
-- [ ] No console errors
-
----
-
-## 🐛 Known Limitations (Demo)
-
-- **No Authentication**: Anyone can access everything
-- **No Database**: Data lost on browser clear
-- **No Multi-User**: Can't share between devices
-- **Mock Clinician Data**: Hardcoded patients
-
-### For Production
-Would need: Authentication, PostgreSQL, WebSockets, HIPAA compliance
-
----
-
-## 📈 7-Day Build Timeline
-
-- **Day 1**: Setup + Landing Page
-- **Day 2**: Check-In Form
-- **Day 3**: AI Integration
-- **Day 4**: Dashboard + Charts
-- **Day 5**: Clinician View
-- **Day 6**: Polish + Animations
-- **Day 7**: Documentation + Deployment
-
----
-
-## 👨‍💻 About the Founder
-
-Built by someone with 6+ years of personal experience with vestibular disorders. Every feature solves a real problem encountered during recovery.
-
-**Mission**: Help millions of people manage vestibular symptoms more effectively through AI + clinical expertise.
-
----
-
-## 📄 License
-
-MIT License - This is a demo prototype for educational purposes.
-
----
-
-**Built with ❤️ for the vestibular community**
-
-*This is a research prototype demonstrating the potential of AI-assisted symptom management. Not for clinical use.*
+A later, separate project in the same area is [Stasus](https://github.com/dbustosjr/Stasus).
